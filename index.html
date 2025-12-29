@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Ashath Portfolio</title>
+<link rel="icon" href="./download.png">
+<link rel="stylesheet" href="unnamed.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* CSS Variables */
+:root {
+--primary: #4361ee;
+--secondary: #3a0ca3;
+--accent: #f72585;
+--light: #f8f9fa;
+--dark: #212529;
+--gray: #6c757d;
+--light-gray: #e9ecef;
+--success: #4cc9f0;
+--warning: #f8961e;
+--danger: #f94144;
+--gradient-primary: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+--gradient-accent: linear-gradient(135deg, #f72585 0%, #7209b7 100%);
+--gradient-light: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+--shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+--shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+--shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+--shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+--radius-sm: 8px;
+--radius-md: 12px;
+--radius-lg: 16px;
+--radius-xl: 24px;
+--radius-full: 50px;
+--transition-fast: 0.2s ease;
+--transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+--transition-slow: 0.5s ease;
+--font-heading: 'Segoe UI', system-ui, -apple-system, sans-serif;
+--font-body: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Dark Theme Variables */
+body.dark-theme {
+--primary: #4895ef;
+--secondary: #560bad;
+--light: #121212;
+--dark: #f8f9fa;
+--gray: #adb5bd;
+--light-gray: #2d2d2d;
+--gradient-primary: linear-gradient(135deg, #4895ef 0%, #560bad 100%);
+--gradient-light: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+}
+
+/* Reset & Base Styles */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: var(--font-body);
+line-height: 1.6;
+color: var(--dark);
+background-color: var(--light);
+transition: background-color var(--transition-normal);
+overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+font-family: var(--font-heading);
+font-weight: 700;
+line-height: 1.2;
+margin-bottom: 1rem;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.8rem; }
+h3 { font-size: 2rem; }
+h4 { font-size: 1.5rem; }
+
+@media (max-width: 768px) {
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+}
+
+p {
+margin-bottom: 1rem;
+color: var(--gray);
+}
+
+/* Layout */
+.container {
+max-width: 1280px;
+margin: 0 auto;
+padding: 0 2rem;
+}
+
+/* Header */
+.main-header {
+background: var(--gradient-primary);
+color: white;
+padding: 6rem 0 8rem;
+position: relative;
+overflow: hidden;
+}
+
+.header-content {
+max-width: 900px;
+margin: 0 auto;
+text-align: center;
+position: relative;
+z-index: 2;
+}
+
+.header-background {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+opacity: 0.1;
+background:
+radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+}
+
+/* Profile Section */
+.profile-section {
+display: flex;
+align-items: center;
+gap: 3rem;
+margin-bottom: 3rem;
+flex-wrap: wrap;
+}
+
+.profile-avatar {
+position: relative;
+flex-shrink: 0;
+}
+
+.avatar-container {
+width: 200px;
+height: 200px;
+border-radius: var(--radius-full);
+background: var(--gradient-accent);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 4rem;
+color: white;
+box-shadow: var(--shadow-xl);
+position: relative;
+overflow: hidden;
+cursor: pointer;
+}
+
+.avatar-container img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: none;
+}
+
+.avatar-container.has-image .fa-user {
+display: none;
+}
+
+.avatar-container.has-image img {
+display: block;
+}
+
+.avatar-container::before {
+content: '';
+position: absolute;
+top: -50%;
+left: -50%;
+width: 200%;
+height: 200%;
+background: linear-gradient(
+45deg,
+transparent,
+rgba(255,255,255,0.1),
+transparent
+);
+transform: rotate(45deg);
+animation: shine 3s infinite;
+}
+
+@keyframes shine {
+0% { transform: translateX(-100%) rotate(45deg); }
+100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.profile-info {
+flex: 1;
+min-width: 300px;
+}
+
+.profile-badges {
+display: flex;
+gap: 1rem;
+margin-top: 1.5rem;
+flex-wrap: wrap;
+}
+
+.badge {
+background: rgba(255,255,255,0.1);
+backdrop-filter: blur(10px);
+padding: 0.5rem 1.5rem;
+border-radius: var(--radius-full);
+font-size: 0.9rem;
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Navigation */
+.main-nav {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(255,255,255,0.95);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(--light-gray);
+margin-bottom: 3rem;
+}
+
+body.dark-theme .main-nav {
+background: rgba(30,30,30,0.95);
+border-bottom-color: #333;
+}
+
+.nav-container {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1rem 0;
+}
+
+.nav-links {
+display: flex;
+gap: 2rem;
+list-style: none;
+}
+
+.nav-link {
+color: var(--dark);
+text-decoration: none;
+font-weight: 500;
+padding: 0.5rem 1rem;
+border-radius: var(--radius-full);
+transition: all var(--transition-fast);
+position: relative;
+}
+
+.nav-link:hover {
+color: var(--primary);
+background: rgba(67, 97, 238, 0.1);
+}
+
+.nav-link.active {
+color: var(--primary);
+background: rgba(67, 97, 238, 0.1);
+}
+
+.nav-link.active::after {
+content: '';
+position: absolute;
+bottom: -1px;
+left: 50%;
+transform: translateX(-50%);
+width: 6px;
+height: 6px;
+background: var(--primary);
+border-radius: 50%;
+}
+
+/* Hamburger Menu */
+.hamburger {
+display: none;
+flex-direction: column;
+cursor: pointer;
+background: none;
+border: none;
+padding: 10px;
+z-index: 1001;
+}
+
+.hamburger span {
+width: 25px;
+height: 3px;
+background: var(--dark);
+margin: 3px 0;
+transition: var(--transition-normal);
+border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Cards */
+.card {
+background: var(--light);
+border-radius: var(--radius-lg);
+padding: 2.5rem;
+box-shadow: var(--shadow-md);
+transition: all var(--transition-normal);
+border: 1px solid transparent;
+}
+
+.card:hover {
+transform: translateY(-5px);
+box-shadow: var(--shadow-xl);
+border-color: var(--primary);
+}
+
+.card-header {
+display: flex;
+align-items: center;
+gap: 1rem;
+margin-bottom: 2rem;
+}
+
+.card-icon {
+width: 60px;
+height: 60px;
+border-radius: var(--radius-md);
+background: var(--gradient-primary);
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-size: 1.5rem;
+flex-shrink: 0;
+}
+
+/* Skills */
+.skills-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2rem;
+margin-top: 2rem;
+}
+
+.skill-category {
+background: var(--light-gray);
+border-radius: var(--radius-md);
+padding: 1.5rem;
+transition: transform var(--transition-normal);
+}
+
+.skill-category:hover {
+transform: translateX(10px);
+}
+
+.skill-tags {
+display: flex;
+flex-wrap: wrap;
+gap: 0.75rem;
+margin-top: 1rem;
+}
+
+.skill-tag {
+background: var(--gradient-light);
+color: var(--dark);
+padding: 0.5rem 1.25rem;
+border-radius: var(--radius-full);
+font-size: 0.9rem;
+font-weight: 500;
+border: 1px solid var(--light-gray);
+cursor: pointer;
+transition: all var(--transition-fast);
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.skill-tag:hover {
+background: var(--gradient-primary);
+color: white;
+transform: scale(1.05);
+border-color: var(--primary);
+}
+
+.skill-tag .delete-btn {
+background: transparent;
+border: none;
+color: inherit;
+cursor: pointer;
+padding: 0;
+font-size: 0.8rem;
+opacity: 0.7;
+}
+
+.skill-tag .delete-btn:hover {
+opacity: 1;
+}
+
+/* Projects */
+.projects-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+gap: 2rem;
+margin-top: 2rem;
+}
+
+.project-card {
+background: var(--light);
+border-radius: var(--radius-lg);
+overflow: hidden;
+box-shadow: var(--shadow-md);
+transition: all var(--transition-normal);
+height: 100%;
+display: flex;
+flex-direction: column;
+}
+
+.project-card:hover {
+transform: translateY(-10px);
+box-shadow: var(--shadow-xl);
+}
+
+.project-image {
+height: 200px;
+background: var(--gradient-primary);
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-size: 3rem;
+position: relative;
+overflow: hidden;
+}
+
+.project-image img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.project-content {
+padding: 2rem;
+flex: 1;
+display: flex;
+flex-direction: column;
+}
+
+.project-tools {
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+margin-top: auto;
+padding-top: 1rem;
+}
+
+.tool-tag {
+background: rgba(67, 97, 238, 0.1);
+color: var(--primary);
+padding: 0.25rem 0.75rem;
+border-radius: var(--radius-full);
+font-size: 0.8rem;
+font-weight: 500;
+}
+
+/* Statistics */
+.stats-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 1.5rem;
+margin-top: 2rem;
+}
+
+.stat-card {
+background: var(--gradient-light);
+border-radius: var(--radius-md);
+padding: 2rem;
+text-align: center;
+transition: transform var(--transition-normal);
+}
+
+.stat-card:hover {
+transform: translateY(-5px);
+}
+
+.stat-number {
+font-size: 3rem;
+font-weight: 700;
+background: var(--gradient-primary);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+line-height: 1;
+margin-bottom: 0.5rem;
+}
+
+.stat-label {
+color: var(--gray);
+font-size: 0.9rem;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+/* Timeline */
+.timeline {
+position: relative;
+max-width: 800px;
+margin: 3rem auto 0;
+}
+
+.timeline::before {
+content: '';
+position: absolute;
+left: 30px;
+top: 0;
+bottom: 0;
+width: 2px;
+background: var(--light-gray);
+}
+
+.timeline-item {
+position: relative;
+padding-left: 80px;
+margin-bottom: 2.5rem;
+}
+
+.timeline-dot {
+position: absolute;
+left: 22px;
+top: 0;
+width: 20px;
+height: 20px;
+border-radius: 50%;
+background: var(--gradient-primary);
+border: 4px solid var(--light);
+z-index: 1;
+}
+
+.timeline-content {
+background: var(--light-gray);
+border-radius: var(--radius-md);
+padding: 1.5rem;
+border-left: 4px solid var(--primary);
+}
+
+/* Footer */
+.main-footer {
+background: var(--dark);
+color: white;
+padding: 4rem 0 2rem;
+margin-top: 6rem;
+}
+
+.footer-content {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 3rem;
+margin-bottom: 3rem;
+}
+
+.contact-info {
+display: flex;
+flex-direction: column;
+gap: 1.5rem;
+}
+
+.contact-item {
+display: flex;
+align-items: center;
+gap: 1rem;
+color: var(--gray);
+}
+
+.contact-item i {
+color: var(--primary);
+font-size: 1.2rem;
+width: 24px;
+}
+
+.social-links {
+display: flex;
+gap: 1rem;
+margin-top: 1.5rem;
+}
+
+.social-link {
+width: 45px;
+height: 45px;
+border-radius: var(--radius-md);
+background: rgba(255,255,255,0.1);
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+text-decoration: none;
+transition: all var(--transition-fast);
+}
+
+.social-link:hover {
+background: var(--primary);
+transform: translateY(-3px);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+position: fixed;
+bottom: 2rem;
+right: 2rem;
+z-index: 1000;
+}
+
+.theme-btn {
+width: 60px;
+height: 60px;
+border-radius: var(--radius-full);
+background: var(--gradient-primary);
+border: none;
+color: white;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.5rem;
+box-shadow: var(--shadow-lg);
+transition: all var(--transition-normal);
+}
+
+.theme-btn:hover {
+transform: rotate(15deg) scale(1.1);
+}
+
+/* Form Elements */
+.form-group {
+margin-bottom: 1.5rem;
+}
+
+.form-label {
+display: block;
+margin-bottom: 0.5rem;
+color: var(--dark);
+font-weight: 500;
+}
+
+.form-input {
+width: 100%;
+padding: 0.75rem 1rem;
+border: 2px solid var(--light-gray);
+border-radius: var(--radius-md);
+background: var(--light);
+color: var(--dark);
+font-family: var(--font-body);
+transition: all var(--transition-fast);
+}
+
+.form-input:focus {
+outline: none;
+border-color: var(--primary);
+box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+/* Color Picker */
+.color-picker {
+position: fixed;
+bottom: 8rem;
+right: 2rem;
+z-index: 1000;
+background: var(--light);
+padding: 1.5rem;
+border-radius: var(--radius-lg);
+box-shadow: var(--shadow-xl);
+transform: translateX(150%);
+transition: transform var(--transition-normal);
+width: 250px;
+}
+
+.color-picker.active {
+transform: translateX(0);
+}
+
+.color-option {
+display: flex;
+align-items: center;
+gap: 1rem;
+margin-bottom: 1rem;
+cursor: pointer;
+}
+
+.color-preview {
+width: 30px;
+height: 30px;
+border-radius: var(--radius-sm);
+border: 2px solid var(--light-gray);
+}
+
+/* Buttons */
+.btn {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+padding: 0.75rem 2rem;
+border-radius: var(--radius-full);
+font-weight: 600;
+text-decoration: none;
+border: none;
+cursor: pointer;
+transition: all var(--transition-normal);
+font-family: var(--font-body);
+}
+
+.btn-primary {
+background: var(--gradient-primary);
+color: white;
+}
+
+.btn-primary:hover {
+transform: translateY(-2px);
+box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+background: transparent;
+color: var(--primary);
+border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover {
+background: var(--primary);
+color: white;
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-gradient {
+background: var(--gradient-primary);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+}
+.mb-1 { margin-bottom: 1rem; }
+.mb-2 { margin-bottom: 2rem; }
+.mb-3 { margin-bottom: 3rem; }
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+.mt-3 { margin-top: 3rem; }
+.py-3 { padding-top: 3rem; padding-bottom: 3rem; }
+
+/* Animations */
+@keyframes fadeInUp {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.animate-fadeInUp {
+animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-delay-1 { animation-delay: 0.2s; }
+.animate-delay-2 { animation-delay: 0.4s; }
+.animate-delay-3 { animation-delay: 0.6s; }
+
+/* Loading States */
+.loading {
+position: relative;
+overflow: hidden;
+}
+
+.loading::after {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+0% { left: -100%; }
+100% { left: 100%; }
+}
+
+/* Toast Notifications */
+.toast-container {
+position: fixed;
+top: 1rem;
+right: 1rem;
+z-index: 2000;
+}
+
+.toast {
+background: var(--light);
+color: var(--dark);
+padding: 1rem 1.5rem;
+border-radius: var(--radius-md);
+box-shadow: var(--shadow-lg);
+margin-bottom: 1rem;
+display: flex;
+align-items: center;
+gap: 1rem;
+transform: translateX(100%);
+opacity: 0;
+animation: slideIn 0.3s ease forwards;
+border-left: 4px solid var(--primary);
+}
+
+.toast.success { border-left-color: var(--success); }
+.toast.warning { border-left-color: var(--warning); }
+.toast.error { border-left-color: var(--danger); }
+
+@keyframes slideIn {
+to {
+transform: translateX(0);
+opacity: 1;
+}
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+width: 10px;
+}
+
+::-webkit-scrollbar-track {
+background: var(--light-gray);
+}
+
+::-webkit-scrollbar-thumb {
+background: var(--gradient-primary);
+border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+background: var(--secondary);
+}
+
+/* Print Styles */
+@media print {
+.theme-toggle,
+.main-nav,
+.btn {
+display: none !important;
+}
+.card,
+.project-card {
+break-inside: avoid;
+box-shadow: none !important;
+border: 1px solid #ddd !important;
+}
+body {
+background: white !important;
+color: black !important;
+}
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+.container {
+padding: 0 1.5rem;
+}
+.hamburger {
+display: flex;
+}
+.nav-links {
+position: fixed;
+top: 0;
+right: -100%;
+width: 80%;
+height: 100vh;
+background: var(--light);
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 2rem;
+transition: right var(--transition-normal);
+box-shadow: var(--shadow-xl);
+z-index: 1000;
+}
+.nav-links.active {
+right: 0;
+}
+.nav-link {
+font-size: 1.2rem;
+padding: 1rem 2rem;
+}
+.profile-section {
+flex-direction: column;
+text-align: center;
+}
+.projects-grid {
+grid-template-columns: 1fr;
+}
+.skills-grid {
+grid-template-columns: 1fr;
+}
+.footer-content {
+grid-template-columns: 1fr;
+}
+.color-picker {
+width: calc(100% - 4rem);
+right: 2rem;
+bottom: 7rem;
+}
+}
+</style>
+</head>
+<body>
+<!-- Theme Toggle -->
+<div class="theme-toggle">
+<button class="theme-btn" id="themeToggle">
+<i class="fas fa-moon"></i>
+</button>
+</div>
+
+<!-- Color Picker -->
+<div class="color-picker" id="colorPicker">
+<h4>Color Theme</h4>
+<div class="color-option" data-theme="default">
+<div class="color-preview" style="background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);"></div>
+<span>Default Blue</span>
+</div>
+<div class="color-option" data-theme="green">
+<div class="color-preview" style="background: linear-gradient(135deg, #10b981 0%, #047857 100%);"></div>
+<span>Emerald Green</span>
+</div>
+<div class="color-option" data-theme="purple">
+<div class="color-preview" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);"></div>
+<span>Violet Purple</span>
+</div>
+<div class="color-option" data-theme="sunset">
+<div class="color-preview" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);"></div>
+<span>Sunset Orange</span>
+</div>
+<button class="btn btn-secondary mt-2" onclick="closeColorPicker()">
+<i class="fas fa-times"></i> Close
+</button>
+</div>
+
+<!-- Header -->
+<header class="main-header">
+<div class="header-background"></div>
+<div class="container">
+<div class="header-content">
+<div class="profile-section">
+<div class="profile-avatar">
+<div class="avatar-container" id="avatar">
+<i class="fas fa-user"></i>
+<img id="avatarImage" alt="Profile Picture">
+<input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+</div>
+</div>
+<div class="profile-info">
+<h1 id="userName" class="editable">AshathALUmaim</h1>
+<p class="tagline editable" id="userTitle">Data Scientist & AI Specialist</p>
+<p class="intro-text editable" id="userBio">
+Passionate about transforming complex data into actionable insights.
+Specialized in machine learning, predictive analytics, and data visualization.
+Currently pursuing advanced studies in Artificial Intelligence.
+</p>
+<div class="profile-badges">
+<span class="badge">
+<i class="fas fa-graduation-cap"></i>
+<span id="educationLevel" class="editable"> Ashath Al Umaim Master's Student</span>
+</span>
+<span class="badge">
+<i class="fas fa-map-marker-alt"></i>
+<span id="location" class="editable">Meeravodei 04- MPCS Cros Rode</span>
+</span>
+<span class="badge">
+<i class="fas fa-briefcase"></i>
+<span id="status" class="editable">Open to Opportunities</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Navigation -->
+<nav class="main-nav">
+<div class="container">
+<div class="nav-container">
+<div class="logo">
+<h3 class="text-gradient">PortfolioPro</h3>
+</div>
+<button class="hamburger" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="#about" class="nav-link active">About</a></li>
+<li><a href="#skills" class="nav-link">Skills</a></li>
+<li><a href="#projects" class="nav-link">Projects</a></li>
+<li><a href="#experience" class="nav-link">Experience</a></li>
+<li><a href="#education" class="nav-link">Education</a></li>
+<li><a href="#contact" class="nav-link">Contact</a></li>
+<li><a href="#" class="nav-link" onclick="openColorPicker()">
+<i class="fas fa-palette"></i> Theme
+</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- Main Content -->
+<main class="container">
+<!-- About Section -->
+<section id="about" class="py-3">
+<div class="card animate-fadeInUp">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-user-circle"></i>
+</div>
+<div>
+<h3>About Me</h3>
+<p>Get to know my background and professional journey</p>
+</div>
+</div>
+<div class="about-content">
+<div class="stats-container">
+<div class="stat-card">
+<div class="stat-number" id="projectCount">24+</div>
+<div class="stat-label">Projects Completed</div>
+</div>
+<div class="stat-card">
+<div class="stat-number" id="experienceYears">3+</div>
+<div class="stat-label">Years Experience</div>
+</div>
+<div class="stat-card">
+<div class="stat-number" id="certificationCount">12</div>
+<div class="stat-label">Certifications</div>
+</div>
+<div class="stat-card">
+<div class="stat-number" id="clientCount">18</div>
+<div class="stat-label">Happy Clients</div>
+</div>
+</div>
+<div class="form-group mt-3">
+<label class="form-label">Professional Summary</label>
+<div class="form-input editable" id="professionalSummary" contenteditable="true">
+Data professional with expertise in Python, SQL, and machine learning frameworks.
+Experienced in building predictive models, creating interactive dashboards, and
+implementing data-driven solutions for business challenges. Strong background in
+statistical analysis and data visualization with Tableau and Power BI.
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="py-3">
+<h2 class="text-center mb-3">Technical Skills</h2>
+<div class="skills-grid">
+<div class="skill-category animate-fadeInUp animate-delay-1">
+<h4><i class="fas fa-code text-gradient"></i> Programming</h4>
+<div class="skill-tags">
+<span class="skill-tag editable">Python <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">R <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">SQL <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">JavaScript <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">Java <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<button class="skill-tag" onclick="addSkill('Programming')">
+<i class="fas fa-plus"></i> Add Skill
+</button>
+</div>
+</div>
+<div class="skill-category animate-fadeInUp animate-delay-2">
+<h4><i class="fas fa-chart-bar text-gradient"></i> Data Visualization</h4>
+<div class="skill-tags">
+<span class="skill-tag editable">Tableau <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">Power BI <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">Matplotlib <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">Seaborn <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">Plotly <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<button class="skill-tag" onclick="addSkill('Data Visualization')">
+<i class="fas fa-plus"></i> Add Skill
+</button>
+</div>
+</div>
+<div class="skill-category animate-fadeInUp animate-delay-3">
+<h4><i class="fas fa-brain text-gradient"></i> Machine Learning</h4>
+<div class="skill-tags">
+<span class="skill-tag editable">TensorFlow <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">PyTorch <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">Scikit-learn <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">Keras <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">XGBoost <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<button class="skill-tag" onclick="addSkill('Machine Learning')">
+<i class="fas fa-plus"></i> Add Skill
+</button>
+</div>
+</div>
+<div class="skill-category animate-fadeInUp">
+<h4><i class="fas fa-database text-gradient"></i> Databases</h4>
+<div class="skill-tags">
+<span class="skill-tag editable">MySQL <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">PostgreSQL <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">MongoDB <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">Redis <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<span class="skill-tag editable">Elasticsearch <button class="delete-btn" onclick="removeSkill(this)">×</button></span>
+<button class="skill-tag" onclick="addSkill('Databases')">
+<i class="fas fa-plus"></i> Add Skill
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-3">
+<h2 class="text-center mb-3">Featured Projects</h2>
+<div class="projects-grid">
+<div class="project-card animate-fadeInUp">
+<div class="project-image">
+<i class="fas fa-chart-line"></i>
+</div>
+<div class="project-content">
+<h4 class="editable">Sales Forecasting System</h4>
+<p class="editable">
+Developed a machine learning model to predict sales with 94% accuracy.
+Implemented time series analysis and feature engineering techniques.
+</p>
+<div class="project-tools">
+<span class="tool-tag editable">Python</span>
+<span class="tool-tag editable">Prophet</span>
+<span class="tool-tag editable">Tableau</span>
+</div>
+</div>
+</div>
+<div class="project-card animate-fadeInUp animate-delay-1">
+<div class="project-image">
+<i class="fas fa-robot"></i>
+</div>
+<div class="project-content">
+<h4 class="editable">Customer Churn Prediction</h4>
+<p class="editable">
+Built an AI model to predict customer churn with 89% accuracy.
+Identified key factors affecting customer retention.
+</p>
+<div class="project-tools">
+<span class="tool-tag editable">XGBoost</span>
+<span class="tool-tag editable">Scikit-learn</span>
+<span class="tool-tag editable">Flask</span>
+</div>
+</div>
+</div>
+<div class="project-card animate-fadeInUp animate-delay-2">
+<div class="project-image">
+<i class="fas fa-database"></i>
+</div>
+<div class="project-content">
+<h4 class="editable">Data Warehouse Design</h4>
+<p class="editable">
+Designed and implemented a scalable data warehouse solution
+for enterprise analytics with optimized ETL pipelines.
+</p>
+<div class="project-tools">
+<span class="tool-tag editable">SQL</span>
+<span class="tool-tag editable">AWS</span>
+<span class="tool-tag editable">Airflow</span>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center mt-3">
+<button class="btn btn-secondary" onclick="addProject()">
+<i class="fas fa-plus"></i> Add New Project
+</button>
+<button class="btn btn-primary" onclick="importProjectFromJSON()">
+<i class="fas fa-file-import"></i> Import Project
+</button>
+</div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" class="py-3">
+<h2 class="text-center mb-3">Work Experience</h2>
+<div class="timeline">
+<div class="timeline-item animate-fadeInUp">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<h4 class="editable">Data Scientist</h4>
+<p class="editable">Tech Innovations Inc. • 2022 - Present</p>
+<p class="editable">
+Lead data science initiatives focusing on predictive analytics and machine learning.
+Developed models that improved operational efficiency by 30%.
+</p>
+</div>
+</div>
+<div class="timeline-item animate-fadeInUp animate-delay-1">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<h4 class="editable">Data Analyst</h4>
+<p class="editable">Global Analytics Corp. • 2020 - 2022</p>
+<p class="editable">
+Created interactive dashboards and reports that supported data-driven
+decision making across multiple departments.
+</p>
+</div>
+</div>
+<div class="timeline-item animate-fadeInUp animate-delay-2">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<h4 class="editable">Business Intelligence Intern</h4>
+<p class="editable">Data Solutions Ltd. • 2019 - 2020</p>
+<p class="editable">
+Assisted in developing ETL processes and creating visualization
+tools for business stakeholders.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Education Section -->
+<section id="education" class="py-3">
+<div class="card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-university"></i>
+</div>
+<div>
+<h3>Education</h3>
+<p>Academic background and certifications</p>
+</div>
+</div>
+<div class="education-content">
+<div class="form-group">
+<label class="form-label">University</label>
+<div class="form-input editable" id="university" contenteditable="true">
+Stanford University
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Degree</label>
+<div class="form-input editable" id="degree" contenteditable="true">
+Master of Science in Computer Science, Specialization in Artificial Intelligence
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Certifications</label>
+<div class="skill-tags">
+<span class="skill-tag editable">AWS Certified Data Analytics <button class="delete-btn" onclick="removeCertification(this)">×</button></span>
+<span class="skill-tag editable">Google Data Analytics Professional <button class="delete-btn" onclick="removeCertification(this)">×</button></span>
+<span class="skill-tag editable">Microsoft Azure Data Scientist <button class="delete-btn" onclick="removeCertification(this)">×</button></span>
+<button class="skill-tag" onclick="addCertification()">
+<i class="fas fa-plus"></i> Add Certification
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-3">
+<h2 class="text-center mb-3">Get In Touch</h2>
+<div class="card">
+<div class="contact-info">
+<div class="contact-item">
+<i class="fas fa-envelope"></i>
+<span class="editable" id="email">ashathalumaim27@gmail.com</span>
+</div>
+<div class="contact-item">
+<i class="fas fa-phone"></i>
+<span class="editable" id="phone">+1 (555) 123-4567</span>
+</div>
+<div class="contact-item">
+<i class="fas fa-map-marker-alt"></i>
+<span class="editable" id="address">San Francisco, California</span>
+</div>
+<div class="contact-item">
+<i class="fas fa-link"></i>
+<span class="editable" id="portfolio">portfolio.ashath.com</span>
+</div>
+<div class="social-links">
+<a href="#" class="social-link">
+<i class="fab fa-linkedin"></i>
+</a>
+<a href="#" class="social-link">
+<i class="fab fa-github"></i>
+</a>
+<a href="#" class="social-link">
+<i class="fab fa-twitter"></i>
+</a>
+<a href="#" class="social-link">
+<i class="fab fa-medium"></i>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="main-footer">
+<div class="container">
+<div class="footer-content">
+<div>
+<h3 class="text-gradient">PortfolioPro</h3>
+<p>A modern portfolio generator for data professionals</p>
+</div>
+<div>
+<h4>Quick Links</h4>
+<ul style="list-style: none; padding: 0;">
+<li><a href="#about" style="color: var(--gray); text-decoration: none;">About</a></li>
+<li><a href="#projects" style="color: var(--gray); text-decoration: none;">Projects</a></li>
+<li><a href="#contact" style="color: var(--gray); text-decoration: none;">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4>Export Options</h4>
+<div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+<button class="btn btn-primary" onclick="exportPortfolio('pdf')">
+<i class="fas fa-file-pdf"></i> PDF
+</button>
+<button class="btn btn-secondary" onclick="exportPortfolio('print')">
+<i class="fas fa-print"></i> Print
+</button>
+<button class="btn btn-primary" onclick="savePortfolio()">
+<i class="fas fa-save"></i> Save Data
+</button>
+<button class="btn btn-secondary" onclick="loadPortfolio()">
+<i class="fas fa-folder-open"></i> Load Data
+</button>
+<button class="btn btn-primary" onclick="resetPortfolio()">
+<i class="fas fa-redo"></i> Reset
+</button>
+</div>
+</div>
+</div>
+<div class="text-center mt-3">
+<p class="copyright">
+&copy; <span id="currentYear"></span> PortfolioPro. All rights reserved.
+</p>
+</div>
+</div>
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// Initialize current year
+document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+// Theme Toggle
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', () => {
+document.body.classList.toggle('dark-theme');
+const icon = themeToggle.querySelector('i');
+icon.className = document.body.classList.contains('dark-theme')
+? 'fas fa-sun'
+: 'fas fa-moon';
+showToast('Theme changed successfully', 'success');
+});
+
+// Hamburger Menu
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+hamburger.addEventListener('click', () => {
+hamburger.classList.toggle('active');
+navLinks.classList.toggle('active');
+});
+
+// Close mobile menu when clicking on a link
+document.querySelectorAll('.nav-link').forEach(link => {
+link.addEventListener('click', () => {
+hamburger.classList.remove('active');
+navLinks.classList.remove('active');
+});
+});
+
+// Navigation Active State
+const allNavLinks = document.querySelectorAll('.nav-link');
+allNavLinks.forEach(link => {
+link.addEventListener('click', function(e) {
+if (this.getAttribute('href').startsWith('#')) {
+e.preventDefault();
+const targetId = this.getAttribute('href');
+const targetElement = document.querySelector(targetId);
+// Update active state
+allNavLinks.forEach(l => l.classList.remove('active'));
+this.classList.add('active');
+// Smooth scroll to section
+targetElement.scrollIntoView({ behavior: 'smooth' });
+}
+});
+});
+
+// Color Picker
+function openColorPicker() {
+document.getElementById('colorPicker').classList.add('active');
+showToast('Select a color theme', 'info');
+}
+
+function closeColorPicker() {
+document.getElementById('colorPicker').classList.remove('active');
+}
+
+// Set color theme
+document.querySelectorAll('.color-option').forEach(option => {
+option.addEventListener('click', function() {
+const theme = this.dataset.theme;
+applyColorTheme(theme);
+closeColorPicker();
+showToast(`Theme changed to ${this.querySelector('span').textContent}`, 'success');
+});
+});
+
+function applyColorTheme(theme) {
+const root = document.documentElement;
+switch(theme) {
+case 'green':
+root.style.setProperty('--primary', '#10b981');
+root.style.setProperty('--secondary', '#047857');
+root.style.setProperty('--accent', '#ef4444');
+root.style.setProperty('--gradient-primary', 'linear-gradient(135deg, #10b981 0%, #047857 100%)');
+break;
+case 'purple':
+root.style.setProperty('--primary', '#8b5cf6');
+root.style.setProperty('--secondary', '#7c3aed');
+root.style.setProperty('--accent', '#f59e0b');
+root.style.setProperty('--gradient-primary', 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)');
+break;
+case 'sunset':
+root.style.setProperty('--primary', '#f59e0b');
+root.style.setProperty('--secondary', '#ef4444');
+root.style.setProperty('--accent', '#8b5cf6');
+root.style.setProperty('--gradient-primary', 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)');
+break;
+default:
+root.style.setProperty('--primary', '#4361ee');
+root.style.setProperty('--secondary', '#3a0ca3');
+root.style.setProperty('--accent', '#f72585');
+root.style.setProperty('--gradient-primary', 'linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%)');
+}
+}
+
+// Avatar Image Upload
+const avatar = document.getElementById('avatar');
+const avatarUpload = document.getElementById('avatarUpload');
+const avatarImage = document.getElementById('avatarImage');
+
+avatar.addEventListener('click', () => {
+avatarUpload.click();
+});
+
+avatarUpload.addEventListener('change', function(e) {
+const file = e.target.files[0];
+if (file) {
+const reader = new FileReader();
+reader.onload = function(event) {
+avatarImage.src = event.target.result;
+avatar.classList.add('has-image');
+showToast('Profile image updated successfully', 'success');
+// Save to localStorage
+localStorage.setItem('avatarImage', event.target.result);
+};
+reader.readAsDataURL(file);
+}
+});
+
+// Load avatar from localStorage
+const savedAvatar = localStorage.getItem('avatarImage');
+if (savedAvatar) {
+avatarImage.src = savedAvatar;
+avatar.classList.add('has-image');
+}
+
+// Editable Content
+const editableElements = document.querySelectorAll('.editable');
+editableElements.forEach(element => {
+element.addEventListener('click', function() {
+if (this.contentEditable !== 'true') {
+this.contentEditable = true;
+this.focus();
+// Select all text
+const range = document.createRange();
+range.selectNodeContents(this);
+const selection = window.getSelection();
+selection.removeAllRanges();
+selection.addRange(range);
+}
+});
+element.addEventListener('blur', function() {
+this.contentEditable = false;
+savePortfolioData();
+showToast('Changes saved', 'success');
+});
+element.addEventListener('keydown', function(e) {
+if (e.key === 'Enter' && !e.shiftKey) {
+e.preventDefault();
+this.blur();
+}
+});
+});
+
+// Skill Management
+function addSkill(category) {
+const skillName = prompt(`Enter a new skill for ${category}:`);
+if (skillName && skillName.trim()) {
+const skillTags = document.querySelector(`.skill-category h4:contains(${category})`).closest('.skill-category').querySelector('.skill-tags');
+const newSkill = document.createElement('span');
+newSkill.className = 'skill-tag editable';
+newSkill.innerHTML = `${skillName.trim()} <button class="delete-btn" onclick="removeSkill(this)">×</button>`;
+newSkill.contentEditable = true;
+// Insert before the "Add" button
+const addButton = skillTags.querySelector('button');
+skillTags.insertBefore(newSkill, addButton);
+// Make editable
+newSkill.addEventListener('click', function() {
+this.contentEditable = true;
+this.focus();
+});
+newSkill.addEventListener('blur', function() {
+this.contentEditable = false;
+savePortfolioData();
+});
+showToast('Skill added successfully', 'success');
+savePortfolioData();
+}
+}
+
+function removeSkill(button) {
+const skillTag = button.parentElement;
+if (confirm('Are you sure you want to remove this skill?')) {
+skillTag.remove();
+showToast('Skill removed', 'warning');
+savePortfolioData();
+}
+}
+
+// Project Management
+function addProject() {
+const projectName = prompt('Enter project name:');
+if (projectName && projectName.trim()) {
+const projectsGrid = document.querySelector('.projects-grid');
+const newProject = document.createElement('div');
+newProject.className = 'project-card animate-fadeInUp';
+newProject.innerHTML = `
+<div class="project-image">
+<i class="fas fa-project-diagram"></i>
+</div>
+<div class="project-content">
+<h4 class="editable">${projectName.trim()}</h4>
+<p class="editable">Describe your project here...</p>
+<div class="project-tools">
+<span class="tool-tag editable">Tool 1</span>
+<span class="tool-tag editable">Tool 2</span>
+</div>
+</div>
+`;
+projectsGrid.appendChild(newProject);
+// Make new elements editable
+setTimeout(() => {
+const newEditables = newProject.querySelectorAll('.editable');
+newEditables.forEach(el => {
+el.addEventListener('click', function() {
+this.contentEditable = true;
+this.focus();
+});
+el.addEventListener('blur', function() {
+this.contentEditable = false;
+savePortfolioData();
+});
+});
+}, 100);
+// Update project count
+const projectCount = document.getElementById('projectCount');
+const currentCount = parseInt(projectCount.textContent);
+projectCount.textContent = (currentCount + 1) + '+';
+showToast('Project added successfully', 'success');
+savePortfolioData();
+}
+}
+
+function importProjectFromJSON() {
+const projectData = prompt('Enter project data as JSON (name, description, tools):');
+if (projectData) {
+try {
+const project = JSON.parse(projectData);
+const projectsGrid = document.querySelector('.projects-grid');
+const newProject = document.createElement('div');
+newProject.className = 'project-card animate-fadeInUp';
+const toolsHTML = project.tools ? project.tools.map(tool =>
+`<span class="tool-tag editable">${tool}</span>`
+).join('') : '<span class="tool-tag editable">Tool 1</span><span class="tool-tag editable">Tool 2</span>';
+newProject.innerHTML = `
+<div class="project-image">
+<i class="fas fa-project-diagram"></i>
+</div>
+<div class="project-content">
+<h4 class="editable">${project.name || 'New Project'}</h4>
+<p class="editable">${project.description || 'Describe your project here...'}</p>
+<div class="project-tools">${toolsHTML}</div>
+</div>
+`;
+projectsGrid.appendChild(newProject);
+showToast('Project imported successfully', 'success');
+savePortfolioData();
+} catch (error) {
+showToast('Invalid JSON format', 'error');
+}
+}
+}
+
+// Certification Management
+function addCertification() {
+const certName = prompt('Enter certification name:');
+if (certName && certName.trim()) {
+const certContainer = document.querySelector('.skill-tags');
+const newCert = document.createElement('span');
+newCert.className = 'skill-tag editable';
+newCert.innerHTML = `${certName.trim()} <button class="delete-btn" onclick="removeCertification(this)">×</button>`;
+newCert.contentEditable = true;
+// Insert before the "Add" button
+const addButton = certContainer.querySelector('button');
+certContainer.insertBefore(newCert, addButton);
+// Make editable
+newCert.addEventListener('click', function() {
+this.contentEditable = true;
+this.focus();
+});
+newCert.addEventListener('blur', function() {
+this.contentEditable = false;
+savePortfolioData();
+});
+// Update certification count
+const certCount = document.getElementById('certificationCount');
+certCount.textContent = parseInt(certCount.textContent) + 1;
+showToast('Certification added successfully', 'success');
+savePortfolioData();
+}
+}
+
+function removeCertification(button) {
+const certTag = button.parentElement;
+if (confirm('Are you sure you want to remove this certification?')) {
+certTag.remove();
+const certCount = document.getElementById('certificationCount');
+certCount.textContent = parseInt(certCount.textContent) - 1;
+showToast('Certification removed', 'warning');
+savePortfolioData();
+}
+}
+
+// Export Portfolio
+function exportPortfolio(format) {
+switch(format) {
+case 'pdf':
+showToast('Exporting PDF...', 'info');
+// In a real implementation, you would use jsPDF or similar library
+setTimeout(() => {
+showToast('PDF exported successfully!', 'success');
+}, 1500);
+break;
+case 'print':
+window.print();
+showToast('Opening print dialog...', 'info');
+break;
+}
+}
+
+// Save and Load Portfolio Data
+function savePortfolioData() {
+const portfolioData = {
+personal: {
+name: document.getElementById('userName').textContent,
+title: document.getElementById('userTitle').textContent,
+bio: document.getElementById('userBio').textContent,
+educationLevel: document.getElementById('educationLevel').textContent,
+location: document.getElementById('location').textContent,
+status: document.getElementById('status').textContent,
+email: document.getElementById('email').textContent,
+phone: document.getElementById('phone').textContent,
+address: document.getElementById('address').textContent,
+portfolio: document.getElementById('portfolio').textContent
+},
+summary: document.getElementById('professionalSummary').textContent,
+university: document.getElementById('university').textContent,
+degree: document.getElementById('degree').textContent,
+avatar: localStorage.getItem('avatarImage') || null
+};
+localStorage.setItem('portfolioData', JSON.stringify(portfolioData));
+}
+
+function savePortfolio() {
+savePortfolioData();
+const dataStr = JSON.stringify(portfolioData, null, 2);
+const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+const exportFileDefaultName = 'portfolio-data.json';
+const linkElement = document.createElement('a');
+linkElement.setAttribute('href', dataUri);
+linkElement.setAttribute('download', exportFileDefaultName);
+linkElement.click();
+showToast('Portfolio data saved successfully!', 'success');
+}
+
+function loadPortfolio() {
+const input = document.createElement('input');
+input.type = 'file';
+input.accept = '.json';
+input.onchange = e => {
+const file = e.target.files[0];
+const reader = new FileReader();
+reader.onload = function(event) {
+try {
+const data = JSON.parse(event.target.result);
+// Load data into the portfolio
+if (data.personal) {
+document.getElementById('userName').textContent = data.personal.name;
+document.getElementById('userTitle').textContent = data.personal.title;
+document.getElementById('userBio').textContent = data.personal.bio;
+document.getElementById('educationLevel').textContent = data.personal.educationLevel;
+document.getElementById('location').textContent = data.personal.location;
+document.getElementById('status').textContent = data.personal.status;
+document.getElementById('email').textContent = data.personal.email;
+document.getElementById('phone').textContent = data.personal.phone;
+document.getElementById('address').textContent = data.personal.address;
+document.getElementById('portfolio').textContent = data.personal.portfolio;
+}
+if (data.summary) {
+document.getElementById('professionalSummary').textContent = data.summary;
+}
+if (data.university) {
+document.getElementById('university').textContent = data.university;
+}
+if (data.degree) {
+document.getElementById('degree').textContent = data.degree;
+}
+if (data.avatar) {
+localStorage.setItem('avatarImage', data.avatar);
+const avatarImage = document.getElementById('avatarImage');
+avatarImage.src = data.avatar;
+document.getElementById('avatar').classList.add('has-image');
+}
+showToast('Portfolio data loaded successfully!', 'success');
+} catch (error) {
+showToast('Error loading portfolio data', 'error');
+}
+};
+reader.readAsText(file);
+};
+input.click();
+}
+
+function resetPortfolio() {
+if (confirm('Are you sure you want to reset the portfolio? This will clear all your changes.')) {
+localStorage.removeItem('portfolioData');
+localStorage.removeItem('avatarImage');
+location.reload();
+}
+}
+
+// Toast Notification System
+function showToast(message, type = 'success') {
+const toastContainer = document.getElementById('toastContainer');
+const toast = document.createElement('div');
+toast.className = `toast ${type}`;
+const icon = type === 'success' ? 'fa-check-circle' :
+type === 'warning' ? 'fa-exclamation-triangle' :
+type === 'error' ? 'fa-times-circle' : 'fa-info-circle';
+toast.innerHTML = `
+<i class="fas ${icon} text-gradient"></i>
+<span>${message}</span>
+`;
+toastContainer.appendChild(toast);
+// Remove toast after 3 seconds
+setTimeout(() => {
+toast.style.opacity = '0';
+toast.style.transform = 'translateX(100%)';
+setTimeout(() => toast.remove(), 300);
+}, 3000);
+}
+
+// Animate statistics
+function animateStatistics() {
+const stats = {
+projectCount: 24,
+experienceYears: 3,
+certificationCount: 12,
+clientCount: 18
+};
+
+Object.keys(stats).forEach(statId => {
+const element = document.getElementById(statId);
+const target = parseInt(element.textContent);
+let current = 0;
+const increment = target / 50;
+const timer = setInterval(() => {
+current += increment;
+if (current >= target) {
+element.textContent = target + '+';
+clearInterval(timer);
+} else {
+element.textContent = Math.floor(current) + '+';
+}
+}, 30);
+});
+}
+
+// Intersection Observer for animations
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('animate-fadeInUp');
+}
+});
+}, { threshold: 0.1 });
+
+// Observe all animate elements
+document.querySelectorAll('.card, .skill-category, .project-card, .timeline-item').forEach(el => {
+observer.observe(el);
+});
+
+// Initialize
+window.addEventListener('load', () => {
+// Load saved data
+const savedData = localStorage.getItem('portfolioData');
+if (savedData) {
+const data = JSON.parse(savedData);
+if (data.personal) {
+document.getElementById('userName').textContent = data.personal.name;
+document.getElementById('userTitle').textContent = data.personal.title;
+document.getElementById('userBio').textContent = data.personal.bio;
+}
+}
+// Animate statistics
+animateStatistics();
+// Initial toast
+setTimeout(() => {
+showToast('Welcome to PortfolioPro! Click on any text to edit.', 'info');
+}, 1000);
+});
+
+// Auto-save every 30 seconds
+setInterval(savePortfolioData, 30000);
+</script>
+</body>
+</html>
